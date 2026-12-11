@@ -1,7 +1,7 @@
 name: deploy-mudtotalcalendar-docs
 env:
-  PUBLISH_FOLDER: './Heron.MudTotalCalendar/Heron.MudTotalCalendar.Docs/bin/Release/net10.0/publish/wwwroot'
-  MUDCALENDAR_VERSION: 4.0.0
+  PUBLISH_FOLDER: './Heron.MudTotalCalendar/Heron.MudTotalCalendar.Docs/bin/Release/net11.0/publish/wwwroot'
+  MUDCALENDAR_VERSION: 4.1.1
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
 jobs:
   get-version:
     name: Get version to deploy
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       VERSION: 1.0.0
     outputs:
@@ -34,32 +34,32 @@ jobs:
   deploy-docs:
     name: Deploy Docs to Github Pages
     needs: get-version
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout MudBlazor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: danheron/MudBlazor
           ref: mudtotalcalendar
           path: './MudBlazor'
   
       - name: Checkout MudCalendar
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: danheron/Heron.MudCalendar
           ref: main
           path: './Heron.MudCalendar'
   
       - name: Checkout MudTotalCalendar
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: 'refs/tags/v${{ needs.get-version.outputs.VERSION }}'
           path: './Heron.MudTotalCalendar'
   
       - name: Setup dotnet
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
           
       - name: Install wasm-tools
         run: dotnet workload install wasm-tools
