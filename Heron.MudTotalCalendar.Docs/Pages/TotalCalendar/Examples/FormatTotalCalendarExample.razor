@@ -69,7 +69,7 @@
         var totals = new List<Value>();
         for (var i = 0; i <= 2; i++)
         {
-            var items = _items.Where(x => x.Start == DateTime.Today).ToList();
+            var items = _items.Where(x => x.Start == DateTime.Today.AddDays(i * -1)).ToList();
             totals.Add(new Value { Date = DateTime.Today.AddDays(i * -1), Definition = time, Amount = items.Sum(x => x.Time.TotalSeconds) });
             totals.Add(new Value { Date = DateTime.Today.AddDays(i * -1), Definition = distance, Amount = items.Sum(x => x.Distance) });
         }
